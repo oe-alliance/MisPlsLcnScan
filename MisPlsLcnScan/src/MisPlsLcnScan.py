@@ -15,7 +15,10 @@ from Components.NimManager import nimmanager
 from enigma import eDVBResourceManager, eTimer, eDVBDB, eDVBFrontendParameters, eDVBFrontendParametersSatellite
 
 from .providers import PROVIDERS
-from . import dvbreader
+try:
+	import dvbreader  # shared reader in /usr/lib/enigma2/python
+except ImportError:
+	from . import dvbreader  # old location if using the old .bb
 import datetime
 import time
 
